@@ -1,0 +1,19 @@
+version: "3"
+services:
+  backend:
+    build: .
+    container_name: glovo_backend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend:/app/backend
+    restart: always
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: glovo_frontend
+    ports:
+      - "8080:80"
+    restart: always
